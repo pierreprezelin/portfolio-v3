@@ -10,11 +10,7 @@ export type Post = {
 };
 
 export type Skills =
-	| "Dev Front-end"
-	| "Dev Mobile"
-	| "Intégration Web"
-	| "UI Design"
-	| "UX/UI Design";
+	"Dev Front-end" | "Dev Mobile" | "Intégration Web" | "UI Design" | "UX/UI Design";
 
 export type Tags = "Design" | "Développement";
 

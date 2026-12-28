@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Spring } from 'svelte/motion';
 
-	let trail = new Spring(
+	const trail = new Spring(
 		{ x: 0, y: 0 },
 		{
 			stiffness: 0.5,
