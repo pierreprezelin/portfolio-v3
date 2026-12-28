@@ -140,16 +140,20 @@ Le reste du site, lui, est déjà traduit.
 
 [mdsvex](https://github.com/pngwn/MDsveX) est un pré-processeur Markdown pour Svelte. Il permet de changer les extensions `.md` en `.svx` (rappelant le `.mdx` de React) pour pouvoir utiliser des composants Svelte dans des fichiers Markdown et autres fonctionnalités avancées.
 
-L'implémentation est également très simple via le fichier principal `svelte.config.js` :
+L'implémentation est également très simple via le fichier principal `vite.config.ts` :
 
-```js
-// svelte.config.js
+```ts
+// vite.config.ts
+import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
+import { defineConfig } from 'vite';
 
-const config = {
-	extensions: ['.svelte', '.svx', '.md'],
-	preprocess: [mdsvex(), // vitePreprocess(...)]
-};
+export default defineConfig({
+  plugins: [
+    mdsvex({ extensions: ['.svx', '.md'] }),
+    sveltekit({ extensions: ['.svelte', '.svx', '.md'] })
+  ]
+});
 ```
 
 ### CMS : Sveltia
@@ -187,12 +191,12 @@ media_folder: /static/media
 public_folder: /media
 
 collections:
-    - name: posts
+  - name: posts
     label: Posts
     folder: /content/posts
     fields:
-            - { label: Title, name: title, widget: string }
-            - { label: Body, name: body, widget: markdown }
+      - { label: Title, name: title, widget: string }
+      - { label: Body, name: body, widget: markdown }
 ```
 
 Bien sûr, il faut tout de même apporter quelques modifications à tout ça pour que ce soit bien branché selon l'arborescence du projet, mais vous voyez l'idée.
@@ -212,7 +216,7 @@ Une fois le repo GitHub branché à l'aide du package dédié `@sveltejs/adapter
 
 ### Thème
 
-Je n'utilise pas la classe `:dark` de Tailwind au profit d'une simple classe CSS `dark` sur la balise `<html>`.<br>
+Je n'utilise pas le variant `dark:` de Tailwind, au profit d'une simple classe CSS `dark` sur la balise `<html>`.<br>
 En plus de ça, j'utilise le package [mode-watcher](https://github.com/svecosystem/mode-watcher) pour le switch et après une implémentation en 2min, voilà, un thème sombre !
 
 Les couleurs de ce dernier viennent du thème [gruvbox](https://github.com/morhetz/gruvbox), comme pour la mise en forme du code.
@@ -222,32 +226,29 @@ Les couleurs de ce dernier viennent du thème [gruvbox](https://github.com/morhe
 L'aperçu de la syntaxe est géré par [Shiki](https://shiki.style/).<br>
 Le thème utilisé est [gruvbox](https://github.com/morhetz/gruvbox), un thème bien connu et proche de l'esprit de ma charte.
 
-Pour l'implémenter, il suffit d'ajouter un objet `highlight` à la configuration mdsvex existante dans le fichier principal `svelte.config.js` :
+Pour l'implémenter, il suffit d'ajouter une fonction `highlight` à la configuration mdsvex existante dans le fichier principal `vite.config.ts` :
 
-```js
-// svelte.config.js
-import { mdsvex, escapeSvelte } from 'mdsvex';
-import { getSingletonHighlighter } from 'shiki';
+```ts
+// vite.config.ts
+import { mdsvex } from 'mdsvex';
+import { createHighlighter } from 'shiki';
+import { defineConfig } from 'vite';
 
-const config = {
-  // ...
-  preprocess: [mdsvex({
-    highlight: {
-      highlighter: async (code, lang) => {
-        const highlighter = await getSingletonHighlighter({
-          themes: ['gruvbox-dark-medium'],
-          langs: [lang]
-        });
-        const html = escapeSvelte(
-          highlighter.codeToHtml(code, { lang: lang, theme: 'gruvbox-dark-medium' })
-        );
-        return `{@html \`${html}\`}`;
-      }
-    }
-  }),
-  // vitePreprocess(...)
-  ],
-}
+const highlighter = await createHighlighter({
+  themes: ['gruvbox-dark-medium'],
+  langs: ['html', 'js', 'svelte', 'ts', 'yml']
+});
+
+export default defineConfig({
+  plugins: [
+    mdsvex({
+      extensions: ['.svx', '.md'],
+      highlight: (code, { lang, inline }) =>
+        inline ? null : highlighter.codeToHtml(code, { lang, theme: 'gruvbox-dark-medium' })
+    })
+    // sveltekit(...)
+  ]
+});
 ```
 
 ### Rendu

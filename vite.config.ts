@@ -4,40 +4,39 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
+import { anchors } from "@mdsvex/plugin-anchors";
 import tailwindcss from "@tailwindcss/vite";
-import { escapeSvelte, type MdsvexOptions, mdsvex } from "mdsvex";
-import relativeImages from "mdsvex-relative-images";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeSlug from "rehype-slug";
-import { getSingletonHighlighter } from "shiki";
+import { type MdsvexOptions, mdsvex } from "mdsvex";
+import { createHighlighter } from "shiki";
 import { defineConfig } from "vite";
+
+const highlighter = await createHighlighter({
+	themes: ["gruvbox-dark-medium"],
+	langs: ["html", "js", "svelte", "ts", "yml"]
+});
+
+const highlightCode = (code: string, lang: string): string =>
+	highlighter.codeToHtml(code, {
+		lang: highlighter.getLoadedLanguages().includes(lang) ? lang : "text",
+		theme: "gruvbox-dark-medium"
+	});
 
 const mdsvexOptions: MdsvexOptions = {
 	extensions: [".svx", ".md"],
-	highlight: {
-		highlighter: async (code, lang) => {
-			lang ??= "text";
-			const highlighter = await getSingletonHighlighter({
-				themes: ["gruvbox-dark-medium"],
-				langs: [lang]
-			});
-			const html = escapeSvelte(
-				highlighter.codeToHtml(code, { lang, theme: "gruvbox-dark-medium" })
-			);
-
-			return `{@html \`${html}\`}`;
-		}
-	},
-	remarkPlugins: [relativeImages],
-	// @ts-expect-error mdsvex 0.12 types its plugins against unified v9, rehype plugins use unified v11
-	rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings]
+	highlight: (code, { lang, inline }) => (inline ? null : highlightCode(code, lang)),
+	heading_ids: true,
+	smart_punctuation: true,
+	// prose.scss styles `img + em` captions, which a <picture> wrapper would break
+	import_images: { enhanced: false },
+	plugins: [anchors({ position: "prepend", attrs: { class: "icon-link" } })]
 };
 
 export default defineConfig({
 	plugins: [
+		mdsvex(mdsvexOptions),
 		sveltekit({
 			extensions: [".svelte", ".svx", ".md"],
-			preprocess: [mdsvex(mdsvexOptions), vitePreprocess()],
+			preprocess: [vitePreprocess()],
 			adapter: adapter({
 				config: undefined,
 				platformProxy: {
