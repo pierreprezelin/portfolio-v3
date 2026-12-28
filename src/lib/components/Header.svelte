@@ -4,6 +4,7 @@
 	import { ChartNoAxesColumn, Moon, Sun } from '@lucide/svelte';
 	import { toggleMode } from 'mode-watcher';
 
+	import logo from '#lib/assets/logo.svg';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, locales, localizeHref } from '#lib/paraglide/runtime.js';
 
@@ -87,7 +88,7 @@
 			class="absolute top-0 left-[50%] z-2 translate-x-[-50%] rounded-full border-4 border-pp-beige"
 			onclick={() => (isMenuShown = false)}
 		>
-			<enhanced:img src="#lib/assets/logo.svg" alt="Logo" />
+			<img src={logo} alt="Logo" width="64" height="64" />
 		</a>
 	</nav>
 </header>
