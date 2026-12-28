@@ -18,8 +18,8 @@
 		"pre-commit": "bunx lint-staged"
 	},
 	"dependencies": {
-		"@fontsource-variable/jetbrains-mono": "^6.0.0",
-		"@fontsource-variable/libre-franklin": "^6.0.0",
+		"@fontsource-variable/jetbrains-mono": "^6.0.1",
+		"@fontsource-variable/libre-franklin": "^6.0.1",
 		"@lucide/svelte": "^1.96.0",
 		"mode-watcher": "^1.1.0"
 	},

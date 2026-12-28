@@ -5,8 +5,8 @@
     "": {
       "name": "portfolio-v3",
       "dependencies": {
-        "@fontsource-variable/jetbrains-mono": "^6.0.0",
-        "@fontsource-variable/libre-franklin": "^6.0.0",
+        "@fontsource-variable/jetbrains-mono": "^6.0.1",
+        "@fontsource-variable/libre-franklin": "^6.0.1",
         "@lucide/svelte": "^1.96.0",
         "mode-watcher": "^1.1.0",
       },
@@ -167,9 +167,9 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@6.0.0", "", {}, "sha512-AT+eaG6UbSPcSRfaavnNI7qQMYWUW8lZEOM88VXM5LnTjCyIcLEkQvq8SK2/tvMpSUnBB3m40Ac6WoqhVR4eXg=="],
+    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@6.0.1", "", {}, "sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg=="],
 
-    "@fontsource-variable/libre-franklin": ["@fontsource-variable/libre-franklin@6.0.0", "", {}, "sha512-Zc7iHk6hqwrbB2f2Bz1brcBVKMuM6JY4CdM22/PEWGpWKCNwwxyx3hYjPbCHvWjt+KhcZd0Ek8lrEEtsp9Q3BA=="],
+    "@fontsource-variable/libre-franklin": ["@fontsource-variable/libre-franklin@6.0.1", "", {}, "sha512-kLVYifnqBSf6GPcdcM8v1CA1JLsaqHoQAaar7bwiL/kYpeYC4kZ7RV4Q3Y/fp2zOR3NGRpd+69AjT7razRR9Xg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
